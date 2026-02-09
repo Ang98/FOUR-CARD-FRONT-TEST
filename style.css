@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+  --red: hsl(0, 78%, 62%);
+  --cyan: hsl(180, 62%, 55%);
+  --orange: hsl(34, 97%, 64%);
+  --blue: hsl(212, 86%, 64%);
+  --grey-500: hsl(234, 12%, 34%);
+  --grey-400: hsl(212, 6%, 44%);
+  --white: hsl(0, 0%, 100%);
+  --body-bg: hsl(0, 0%, 98%);
+  --font-poppins: 'Poppins', sans-serif;
+}
+
+
+body {
+    background-color: var(--body-bg);
+    font-family: var(--font-poppins);
+    font-size: 15px;
+    padding: 60px 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 540px;
+    margin-inline: auto;
+}
+
+.header__title {
+    font-weight: 200;
+    color: var(--grey-500);
+    font-size: 2.2rem;
+}
+
+.header__subtitle {
+    font-weight: 600;
+    color: var(--grey-500);
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.header__description {
+  color: var(--grey-400);
+  line-height: 1.6;
+  font-size: 1rem;
+  margin-top: 15px;
+}
+
+.grid-container {
+    display: grid;
+    gap: 30px;
+    max-width: 1110px;
+    margin-inline: auto;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-areas: 
+    ". team ."
+    "super team calc"
+    "super karma calc"
+    ". karma .";
+}
+
+.card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 15px 30px -11px var(--grey-400);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.card--cyan {
+    grid-area: super;
+    border-top: 4px solid var(--cyan);
+}
+
+.card--red {
+    grid-area: team;
+    border-top: 4px solid var(--red);
+}
+
+.card--orange {
+    grid-area: karma;
+    border-top: 4px solid var(--orange);
+}
+
+.card--blue {
+    grid-area: calc;
+    border-top: 4px solid var(--blue);
+}
+
+
+.card__title {
+    color: var(--grey-500);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.card__description {
+    color: var(--grey-400);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.card__icon {
+    align-self: flex-end;
+    margin-top: 35px;
+}
+
+@media (max-width: 1110px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas: none;
+        max-width: 350px;
+    }
+
+    .card {
+        grid-area: auto;
+    }
+}
+
+
